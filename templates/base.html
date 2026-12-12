@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfficeHours — Academic Appointment Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('faculty_directory') }}">
+      OfficeHours
+      <span class="brand-badge">UQU</span>
+    </a>
+    <nav class="nav-links">
+      <a href="{{ url_for('faculty_directory') }}" class="{{ 'active' if active_page == 'faculty' else '' }}">Faculty Directory</a>
+      <a href="{{ url_for('book_appointment') }}" class="{{ 'active' if active_page == 'book' else '' }}">Book Appointment</a>
+      <a href="{{ url_for('manage_bookings') }}" class="{{ 'active' if active_page == 'bookings' else '' }}">Manage Bookings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    OfficeHours &mdash; Faculty Office Hours Appointment System (Port 5002)
+  </footer>
+</body>
+</html>
